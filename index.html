@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nihongo Path is a focused Japanese-learning desktop app for vocabulary, grammar, kanji and JLPT N5–N3 study.">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>Nihongo Path — A clearer way to learn Japanese</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiNiODRkNDMiLz48dGV4dCB4PSIzMiIgeT0iNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzkiIGZpbGw9IiNmZmZlZmEiIGZvbnQtZmFtaWx5PSJzZXJpZiI+5pelPC90ZXh0Pjwvc3ZnPg==" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+ :root {
+  --ink:#202a28; --muted:#68716d; --paper:#f7f5f0; --white:#fffefa; --line:#e6e2d9;
+  --red:#b84d43; --red-dark:#963d36; --sage:#dce5dc; --forest:#253a35; --serif:"Noto Serif JP",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif; --display:"Manrope",Arial,sans-serif;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit}.page-width{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.announcement{height:36px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--forest);color:#e9eee8;font-size:11px;letter-spacing:.035em}
+.announcement a{color:#fff;font-weight:700;margin-left:5px}.announcement-dot{width:6px;height:6px;border-radius:50%;background:#d68a79}
+.site-header{height:82px;position:sticky;top:0;z-index:20;background:rgba(247,245,240,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(32,42,40,.08)}
+.nav-shell{width:min(1240px,calc(100% - 64px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px}.brand-symbol{display:grid;place-items:center;width:38px;height:38px;background:var(--red);color:white;border-radius:11px;font-family:var(--serif);font-size:20px;box-shadow:0 5px 12px #b84d4325}
+.brand-name{font:800 18px var(--display);letter-spacing:-.07em}.brand-name span{color:var(--red)}
+.main-nav{display:flex;align-items:center;gap:34px;font-size:12px;font-weight:600;color:#59615d}.main-nav>a:not(.nav-cta):hover{color:var(--red)}
+.nav-cta{padding:12px 17px;background:var(--ink);color:white;border-radius:6px}.nav-cta span{margin-left:12px;color:#e6a096}
+.menu-toggle{display:none;border:0;background:none;width:40px;height:40px;padding:9px}.menu-toggle span{display:block;height:2px;background:var(--ink);margin:6px 0}
+.hero{overflow:hidden;background:var(--paper);position:relative}.hero-grid{min-height:620px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding-top:58px;padding-bottom:55px}
+.eyebrow,.section-label{font-size:10px;letter-spacing:.18em;font-weight:700;color:var(--red)}.eyebrow{display:flex;align-items:center;gap:11px;margin-bottom:25px}.eyebrow-line{width:28px;height:1px;background:var(--red)}
+h1,h2,h3,p{margin-top:0}h1,h2{font-family:var(--display);letter-spacing:-.065em;font-weight:700}
+.hero h1{font-size:clamp(54px,6.4vw,82px);line-height:1.06;margin:0 0 23px}.hero h1 em,h2 em{font-family:var(--serif);font-weight:500;color:var(--red);font-style:normal;letter-spacing:-.075em}
+.hero-lede{max-width:490px;font-size:16px;line-height:1.85;color:var(--muted);margin-bottom:30px}
+.hero-buttons{display:flex;align-items:center;gap:13px}.button{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:15px 19px;border-radius:5px;font-size:12px;font-weight:700;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px)}
+.button-dark{background:var(--forest);color:white}.button-dark:hover{background:#172b26}.button-dark span{color:#e6a096}.button-quiet{color:var(--ink);border:1px solid var(--line);background:transparent}
+.hero-proof{display:flex;align-items:center;gap:9px;margin-top:36px;color:#737b76;font-size:10px}.proof-icon{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#dfe9df;color:#42644f;font-size:11px;font-weight:700}.hero-proof i{height:3px;width:3px;background:#b8bcb6;border-radius:50%;margin:0 5px}
+.hero-visual{height:480px;position:relative;display:grid;place-items:center}.visual-backdrop{position:absolute;width:390px;height:390px;border-radius:50%;background:#e8e9df;right:40px;top:36px}.visual-sun{position:absolute;width:104px;height:104px;border-radius:50%;background:#d6a18c;right:105px;top:12px;opacity:.9}
+.visual-kanji{position:absolute;z-index:1;right:84px;top:55px;font:500 128px var(--serif);color:#fff8ee;text-shadow:0 5px 20px #754d3a20}.visual-caption{position:absolute;z-index:2;right:80px;top:190px;color:#7b5548;font:12px var(--serif)}
+.mini-window{position:relative;z-index:3;width:440px;min-height:300px;background:#fffefa;border:1px solid #e5e1d8;border-radius:12px;box-shadow:0 28px 65px #26362d22;overflow:hidden;transform:translate(-5px,28px)}
+.window-top{height:35px;border-bottom:1px solid #eeeae2;display:flex;align-items:center;gap:5px;padding:0 13px}.window-top>span{width:6px;height:6px;background:#d8d4ca;border-radius:50%}.window-top b{font-size:8px;letter-spacing:.16em;color:#8d938d;margin:auto}
+.window-body{display:flex;min-height:265px}.window-side{width:48px;background:#f5f4ee;border-right:1px solid #efede6;display:flex;align-items:center;flex-direction:column;gap:21px;padding-top:16px}.side-mark{font:18px var(--serif);color:var(--red);margin-bottom:5px}.window-side span{width:13px;height:13px;border-radius:4px;background:#d8ddd5}.window-side .side-active{background:#d7a094}
+.window-content{padding:23px 25px;flex:1}.window-greeting{font-size:8px;letter-spacing:.16em;color:var(--red);font-weight:700}.window-content h3{font:700 24px/1.18 var(--display);letter-spacing:-.05em;margin:8px 0 18px}
+.progress-label{display:flex;justify-content:space-between;font-size:9px;color:#737b76}.progress-label b{color:#9c5148}.progress-track{height:5px;background:#eeece5;border-radius:9px;margin-top:8px}.progress-track i{display:block;width:67%;height:100%;background:#bd7669;border-radius:9px}
+.window-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}.window-cards>div{padding:12px;background:#f6f5f0;border-radius:7px;display:flex;flex-direction:column}.window-cards small{font-size:7px;letter-spacing:.11em;color:#7d8580}.window-cards strong{font:28px var(--serif);margin:6px 0;color:var(--forest)}.window-cards span{font-size:8px;color:#737b76}
+.floating-note{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fffefa;border:1px solid #eeebe4;border-radius:8px;box-shadow:0 12px 35px #26362d16}.note-top{top:55px;left:0}.note-bottom{bottom:40px;right:0}.note-glyph{font:25px var(--serif);color:var(--red)}.note-red{color:var(--forest)}.floating-note b,.floating-note small{display:block}.floating-note b{font-size:10px}.floating-note small{font-size:9px;color:#8a918b;margin-top:3px}.vertical-jp{position:absolute;left:10px;bottom:35px;writing-mode:vertical-rl;font:13px var(--serif);letter-spacing:.2em;color:#9aa39a}
+.hero-bottom{height:58px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#858b84;font-size:8px;letter-spacing:.16em;font-weight:700}.hero-bottom-line{height:1px;width:70px;background:#dcd8cf}
+.section-pad{padding-top:112px;padding-bottom:112px}.intro{display:grid;grid-template-columns:1fr 2.1fr;gap:30px;border-top:1px solid var(--line)}.section-label{padding-top:10px}.intro-content{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:end}.intro h2,.section-head h2,.levels h2,.plans-heading h2{font-size:clamp(37px,4.4vw,54px);line-height:1.16;margin:0}.intro-content p{max-width:350px;color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 5px}
+.features{background:#eeeee7}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:43px}.section-head .section-label{margin-bottom:21px}.section-head>p{max-width:280px;color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 5px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature-card{min-height:365px;padding:23px 21px;background:var(--white);border:1px solid #e8e6dd;border-radius:8px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}.feature-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #253a3510}.feature-top{display:flex;justify-content:space-between;align-items:center}.feature-index{font:12px var(--display);color:#9ca39b}.feature-type{font-size:8px;letter-spacing:.14em;color:#8b938c;font-weight:700}.feature-symbol{height:72px;width:72px;border-radius:50%;display:grid;place-items:center;margin:24px 0 18px;font:34px var(--serif)}.symbol-vocab{background:#f5e8df;color:#b55b4d}.symbol-grammar{background:#e8eee7;color:#496b59}.symbol-kanji{background:#eeece3;color:#8a6d48}.symbol-practice{background:#e7eceb;color:#456d68}
+.feature-card h3{font:700 18px var(--display);letter-spacing:-.045em;margin:0 0 9px}.feature-card>p{font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 20px}
+.vocab-sample,.grammar-sample,.practice-sample{margin-top:auto;padding:12px;background:#f7f5f0;border-radius:5px;display:flex;align-items:center;gap:10px}.sample-kanji{font:28px var(--serif);color:var(--red)}.vocab-sample b,.vocab-sample small{display:block}.vocab-sample b{font-size:9px}.vocab-sample small{font-size:8px;color:#8b938c;margin-top:3px}.sample-level{margin-left:auto;font-size:8px;color:var(--red);font-weight:700}
+.grammar-sample{display:block;font:17px var(--serif)}.grammar-sample small{display:block;margin-top:5px;font:9px var(--sans);color:#818981}.kanji-sample{margin-top:auto;display:flex;justify-content:space-between;padding:12px 4px 0;border-top:1px solid #eeeae2}.kanji-sample span{font:25px var(--serif);color:#66766b}.practice-sample{display:block}.practice-sample span{display:block;font:12px var(--serif)}.practice-sample b{display:flex;justify-content:space-between;margin-top:9px;font-size:8px;color:var(--red)}
+.levels{display:grid;grid-template-columns:.85fr 1.15fr;gap:100px}.levels-intro .section-label,.plans-heading .section-label{margin-bottom:22px}.levels-intro h2{margin-bottom:20px}.levels-intro>p{max-width:360px;color:var(--muted);font-size:13px;line-height:1.9}
+.level-list{border-top:1px solid var(--line)}.level-row{min-height:77px;display:grid;grid-template-columns:35px 125px 1fr auto;align-items:center;gap:15px;border-bottom:1px solid var(--line)}.level-number{font-size:10px;color:#a2a79f}.level-name b,.level-name span{display:block}.level-name b{font:700 22px var(--display);letter-spacing:-.05em}.level-name span{font-size:9px;color:#818981;margin-top:2px}.level-row>p{font-size:10px;color:var(--muted);margin:0}.level-state{font-size:8px;letter-spacing:.12em;color:#a2a79f;font-weight:700}.state-live{color:#64806b}.level-future{opacity:.64}
+.plans-section{background:#e9ece5}.plans-heading{text-align:center;max-width:570px;margin:0 auto 40px}.plans-heading .section-label{margin-bottom:20px}.plans-heading h2{margin-bottom:15px}.plans-heading>p{font-size:12px;line-height:1.8;color:var(--muted)}
+.plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;margin:auto}.plan-card{position:relative;padding:34px 36px;background:#fffefa;border:1px solid #e2e4dc;border-radius:8px}.plan-card-premium{background:var(--forest);color:#fffefa;border-color:var(--forest);overflow:hidden}.plan-overline{font-size:8px;letter-spacing:.17em;color:var(--red);font-weight:700}.plan-card-premium .plan-overline{color:#e6a096}.plan-card h3{font:700 25px var(--display);letter-spacing:-.05em;margin:12px 0}.plan-price{font:800 40px var(--display);letter-spacing:-.07em;margin:0 0 8px}.plan-price small{font:700 9px var(--sans);letter-spacing:.12em;color:#879088}.plan-card-premium .plan-price small{color:#c1c9c0}.plan-card>p:not(.plan-price){font-size:11px;color:var(--muted);line-height:1.8;margin:0}.plan-card-premium>p:not(.plan-price){color:#c3cbc3}.plan-divider{height:1px;background:#e9e6de;margin:23px 0}.plan-card-premium .plan-divider{background:#ffffff25}.plan-card ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:13px}.plan-card li{font-size:10px;color:#68716d;padding-left:19px;position:relative}.plan-card li:before{content:"✓";position:absolute;left:0;color:#719079;font-weight:700}.plan-card-premium li{color:#e1e7df}.plan-card-premium li:before{color:#e6a096}.plan-tag{font-size:8px;letter-spacing:.13em;font-weight:700;color:#64806b}.plan-tag-muted{color:#d8a096}.premium-ribbon{position:absolute;right:-34px;top:17px;transform:rotate(35deg);width:135px;text-align:center;background:#b84d43;color:white;padding:6px;font-size:7px;letter-spacing:.12em;font-weight:700}.plans-footnote{max-width:650px;margin:22px auto 0;text-align:center;font-size:9px;line-height:1.8;color:#7b837c}
+.download-section{padding-top:95px;padding-bottom:70px}.download-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;padding:58px 64px;background:var(--forest);border-radius:10px;color:white}.section-label-light{color:#e6a096}.download-copy h2{font-size:clamp(34px,4vw,48px);line-height:1.18;margin:20px 0}.download-copy h2 em{color:#e6a096}.download-copy>p{max-width:440px;color:#c1cbc2;font-size:12px;line-height:1.9}.platform-line{display:flex;align-items:center;gap:13px;margin-top:32px}.windows-mark{font-size:28px;color:#e6a096}.platform-line b,.platform-line small{display:block}.platform-line b{font-size:10px}.platform-line small{font-size:9px;color:#aebbb0;margin-top:4px}
+.download-action{align-self:center;padding:27px;background:#ffffff0d;border:1px solid #ffffff20;border-radius:7px;position:relative;z-index:2}.download-icon{font-size:27px;color:#e6a096}.download-status{display:flex;align-items:center;gap:7px;margin:12px 0 17px;font-size:8px;letter-spacing:.14em;color:#c8d1c8}.download-status i{width:6px;height:6px;background:#d6a18c;border-radius:50%}.download-action h3{font:700 18px var(--display);margin:0 0 8px}.download-action p{font-size:9px;color:#c1cbc2;margin-bottom:17px}.button-disabled{width:100%;background:#ffffff18;color:#c3cbc3;cursor:not-allowed;border:1px solid #ffffff20;font-size:10px}.download-watermark{position:absolute;right:25%;bottom:-95px;font:280px var(--serif);color:#ffffff08;pointer-events:none}
+.disclaimer{max-width:850px;margin:18px auto 0;text-align:center;font-size:9px;line-height:1.8;color:#8a918b}
+.site-footer{background:#f0eee7;border-top:1px solid var(--line)}.footer-main{min-height:110px;display:flex;align-items:center;gap:25px}.brand-footer .brand-symbol{width:32px;height:32px;font-size:17px}.brand-footer .brand-name{font-size:16px}.footer-main>p{font:italic 11px var(--serif);color:#858c84;margin:0}.footer-links{margin-left:auto;display:flex;gap:23px;font-size:9px;color:#737b76}.footer-links a:hover{color:var(--red)}.footer-bottom{height:48px;border-top:1px solid #e3dfd6;display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#92988f}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:950px){.hero-grid{gap:10px}.hero-visual{transform:scale(.88);transform-origin:center right}.feature-grid{grid-template-columns:repeat(2,1fr)}.levels{gap:45px}.intro-content{gap:25px}}
+@media(max-width:700px){.page-width{width:min(100% - 38px,520px)}.announcement{font-size:9px}.site-header{height:70px}.nav-shell{width:calc(100% - 38px)}.menu-toggle{display:block}.main-nav{display:none;position:absolute;left:0;right:0;top:70px;background:var(--paper);padding:20px 24px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.main-nav.open{display:flex}.main-nav>a{padding:14px 3px;border-bottom:1px solid var(--line)}.main-nav .nav-cta{text-align:center;margin-top:12px;border:0;padding:14px}
+.hero-grid{display:flex;flex-direction:column;align-items:stretch;padding-top:65px;padding-bottom:20px;gap:0}.hero h1{font-size:clamp(49px,13vw,68px)}.hero-lede{font-size:14px}.hero-proof{flex-wrap:wrap;font-size:9px}.hero-visual{height:390px;transform:scale(.82);transform-origin:top center;margin:28px -45px -35px}.mini-window{width:min(440px,90vw)}.visual-backdrop{right:calc(50% - 185px)}.visual-sun{right:calc(50% - 150px)}.visual-kanji{right:calc(50% - 180px)}.visual-caption{right:calc(50% - 180px)}.note-top{left:calc(50% - 220px)}.note-bottom{right:calc(50% - 215px)}.vertical-jp{left:calc(50% - 230px)}.hero-bottom{height:50px;font-size:6px;letter-spacing:.1em}.hero-bottom-line{width:15px}
+.section-pad{padding-top:75px;padding-bottom:75px}.intro{grid-template-columns:1fr;gap:23px}.intro-content{grid-template-columns:1fr;gap:18px}.intro h2,.section-head h2,.levels h2,.plans-heading h2{font-size:39px}.intro-content p{font-size:12px}
+.section-head{display:block}.section-head>p{margin-top:17px}.feature-grid{grid-template-columns:1fr;gap:11px}.feature-card{min-height:320px;padding:22px}.feature-symbol{margin:18px 0 12px}
+.levels{grid-template-columns:1fr;gap:28px}.level-row{grid-template-columns:23px 92px 1fr;gap:9px;padding:12px 0}.level-row>p{grid-column:3;grid-row:2;font-size:9px}.level-state{grid-column:3;grid-row:1;justify-self:end;font-size:7px}.level-name b{font-size:20px}
+.plans-grid{grid-template-columns:1fr}.plan-card{padding:29px 25px}.plans-heading{text-align:left}.plans-heading>p{max-width:370px}
+.download-section{padding-top:70px;padding-bottom:55px}.download-panel{grid-template-columns:1fr;padding:35px 25px;gap:30px}.download-copy h2{font-size:37px}.download-action{padding:22px}.footer-main{padding-top:25px;padding-bottom:25px;align-items:flex-start;flex-wrap:wrap;gap:15px}.footer-main>p{width:100%;order:3}.footer-links{width:100%;margin:10px 0 0;flex-wrap:wrap;gap:16px}.footer-bottom{height:45px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+.button-download{background:#b84d43;color:#fff;border:1px solid #b84d43;width:100%}
+.button-download:hover{background:#963d36}
+.button-download span{margin-left:8px}
+.build-note{display:block;margin-top:12px;color:#c1cbc2;font-size:9px;line-height:1.6}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> The first Windows release is in preparation <a href="#download">Learn more <span aria-hidden="true">↗</span></a></div>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#home" aria-label="Nihongo Path home">
+        <span class="brand-symbol">日</span><span class="brand-name">nihongo<span>path</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#features">Features</a><a href="#levels">Study levels</a><a href="#plans">Plans</a><a href="#about">About</a>
+        <a class="nav-cta" href="#download">Get started <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-grid page-width">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR JAPANESE STUDY COMPANION</div>
+          <h1>Japanese, with<br><em>a clearer path.</em></h1>
+          <p class="hero-lede">Build a strong foundation in Japanese with one focused study space for vocabulary, grammar, kanji and practice.</p>
+          <div class="hero-buttons">
+            <a class="button button-dark" href="#download">Explore the app <span>↗</span></a>
+            <a class="button button-quiet" href="#features">Discover features <span>↓</span></a>
+          </div>
+          <div class="hero-proof"><div class="proof-icon">✓</div><span>Designed for independent learners</span><i></i><span>Windows desktop</span></div>
+        </div>
+        <div class="hero-visual reveal" aria-label="Decorative Japanese study dashboard preview">
+          <div class="visual-backdrop"></div>
+          <div class="visual-sun"></div>
+          <div class="visual-kanji">学</div>
+          <div class="visual-caption">まなぶ · to learn</div>
+          <div class="mini-window">
+            <div class="window-top"><span></span><span></span><span></span><b>YOUR STUDY SPACE</b></div>
+            <div class="window-body">
+              <div class="window-side"><div class="side-mark">日</div><span class="side-active"></span><span></span><span></span><span></span></div>
+              <div class="window-content">
+                <div class="window-greeting">YOUR NEXT STEP</div><h3>Keep moving<br>forward.</h3>
+                <div class="progress-label"><span>Learning journey</span><b>N5 · N4 · N3</b></div>
+                <div class="progress-track"><i></i></div>
+                <div class="window-cards"><div><small>TODAY'S KANJI</small><strong>森</strong><span>もり · forest</span></div><div><small>DAILY PRACTICE</small><strong>✓</strong><span>One step at a time</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-note note-top"><span class="note-glyph">あ</span><span><b>Words</b><small>Learn in context</small></span></div>
+          <div class="floating-note note-bottom"><span class="note-glyph note-red">書</span><span><b>Kanji</b><small>See the stroke order</small></span></div>
+          <div class="vertical-jp">日本語への道</div>
+        </div>
+      </div>
+      <div class="hero-bottom page-width"><span>LEARN WITH STRUCTURE</span><span class="hero-bottom-line"></span><span>PROGRESS AT YOUR OWN PACE</span><span class="hero-bottom-line"></span><span>BUILD REAL FOUNDATIONS</span></div>
+    </section>
+
+    <section class="intro section-pad page-width" id="about">
+      <div class="section-label reveal">01 / THE IDEA</div>
+      <div class="intro-content reveal"><h2>A little more clarity.<br><em>A lot more consistency.</em></h2><p>Learning Japanese involves many moving parts. Nihongo Path brings the essentials together, making it easier to focus on what you are learning instead of where to find it.</p></div>
+    </section>
+
+    <section class="features section-pad" id="features">
+      <div class="page-width">
+        <div class="section-head reveal"><div><div class="section-label">02 / WHAT YOU CAN STUDY</div><h2>Everything you need<br>to build <em>your foundation.</em></h2></div><p>Move between core study areas in a clean, organised desktop experience.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card feature-vocab reveal"><div class="feature-top"><span class="feature-index">01</span><span class="feature-type">VOCABULARY</span></div><div class="feature-symbol symbol-vocab">あ</div><h3>Words that stick.</h3><p>Study vocabulary with readings, meanings and examples. Revisit words as your knowledge grows.</p><div class="vocab-sample"><span class="sample-kanji">水</span><span><b>みず · mizu</b><small>water</small></span><span class="sample-level">N5</span></div></article>
+          <article class="feature-card feature-grammar reveal"><div class="feature-top"><span class="feature-index">02</span><span class="feature-type">GRAMMAR</span></div><div class="feature-symbol symbol-grammar">文</div><h3>Make the structure click.</h3><p>Explore grammar patterns through clear explanations and translated examples.</p><div class="grammar-sample"><span>私は学生です。</span><small>Watashi wa gakusei desu.</small></div></article>
+          <article class="feature-card feature-kanji reveal"><div class="feature-top"><span class="feature-index">03</span><span class="feature-type">KANJI</span></div><div class="feature-symbol symbol-kanji">字</div><h3>Understand every stroke.</h3><p>Review readings and meanings, browse by level and follow animated stroke order for supported kanji.</p><div class="kanji-sample"><span>山</span><span>川</span><span>木</span><span>月</span><span>学</span></div></article>
+          <article class="feature-card feature-practice reveal"><div class="feature-top"><span class="feature-index">04</span><span class="feature-type">PRACTICE</span></div><div class="feature-symbol symbol-practice">✓</div><h3>Put learning to work.</h3><p>Use practice questions based on the study content to reinforce what you have learned.</p><div class="practice-sample"><span>この言葉の意味は？</span><b>Choose an answer <span>→</span></b></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="levels section-pad page-width" id="levels">
+      <div class="levels-intro reveal"><div class="section-label">03 / YOUR LEARNING JOURNEY</div><h2>Start with the basics.<br><em>Keep going further.</em></h2><p>Study content is organised around JLPT levels, giving you a clear route from beginner foundations toward more advanced Japanese.</p></div>
+      <div class="level-list reveal">
+        <div class="level-row"><span class="level-number">01</span><div class="level-name"><b>N5</b><span>Beginner</span></div><p>Build your first layer of Japanese.</p><span class="level-state state-live">INCLUDED</span></div>
+        <div class="level-row"><span class="level-number">02</span><div class="level-name"><b>N4</b><span>Elementary</span></div><p>Grow your understanding and range.</p><span class="level-state state-live">INCLUDED</span></div>
+        <div class="level-row"><span class="level-number">03</span><div class="level-name"><b>N3</b><span>Intermediate</span></div><p>Take the next step with broader study content.</p><span class="level-state state-live">INCLUDED</span></div>
+        <div class="level-row level-future"><span class="level-number">04</span><div class="level-name"><b>N2</b><span>Upper-intermediate</span></div><p>More advanced study is on the roadmap.</p><span class="level-state">PLANNED</span></div>
+        <div class="level-row level-future"><span class="level-number">05</span><div class="level-name"><b>N1</b><span>Advanced</span></div><p>The journey continues.</p><span class="level-state">PLANNED</span></div>
+      </div>
+    </section>
+
+    <section class="plans-section section-pad" id="plans">
+      <div class="page-width">
+        <div class="plans-heading reveal"><div class="section-label">04 / ACCESS & PRICING</div><h2>Start learning.<br><em>Keep it simple.</em></h2><p>The desktop app source is available to download. The initial public launch is planned as free, with Premium to follow in a later update.</p></div>
+        <div class="plans-grid">
+          <article class="plan-card reveal"><div class="plan-overline">FIRST RELEASE</div><h3>Free</h3><div class="plan-price">0 <small>MAD</small></div><p>Get started during the initial free launch period.</p><div class="plan-divider"></div><ul><li>Free initial access</li><li>Explore Japanese study content</li><li>No payment details required</li></ul><span class="plan-tag">PLANNED FOR LAUNCH</span></article>
+          <article class="plan-card plan-card-premium reveal"><div class="premium-ribbon">FUTURE RELEASE</div><div class="plan-overline">ONE-TIME PURCHASE</div><h3>Premium</h3><div class="plan-price">12 <small>MONTHS</small></div><p>One payment for a full year of Premium access.</p><div class="plan-divider"></div><ul><li>12 months of Premium access</li><li>No automatic renewal</li><li>No recurring card charges</li><li>Final price and benefits announced before launch</li></ul><span class="plan-tag plan-tag-muted">PAYMENTS NOT ENABLED YET</span></article>
+        </div>
+        <p class="plans-footnote reveal">Accounts, checkout and payment processing are not active yet. The free launch and Premium plan will be clearly announced when each becomes available.</p>
+      </div>
+    </section>
+
+    <section class="download-section section-pad page-width" id="download">
+      <div class="download-panel reveal">
+        <div class="download-copy"><div class="section-label section-label-light">05 / THE DESKTOP APP</div><h2>Your Japanese study<br>space is <em>on its way.</em></h2><p>Nihongo Path is being prepared for its first public Windows release. Download the source project below and build the installer on Windows.</p><div class="platform-line"><span class="windows-mark">⊞</span><span><b>Windows desktop</b><small>First release in preparation</small></span></div></div>
+        <div class="download-action"><div class="download-icon">↓</div><span class="download-status"><i></i> WINDOWS APP SOURCE AVAILABLE</span><h3>Get Nihongo Path</h3><p>Download the Windows desktop app project, including its N5/N4/N3 study content and kanji stroke-order studio.</p><a class="button button-download" href="downloads/NihongoPath-Windows-App-Source.zip" download>Download app package <span>↓</span></a><small class="build-note">Source package — build the Windows installer on a Windows PC.</small></div>
+        <div class="download-watermark">日</div>
+      </div>
+      <p class="disclaimer">Nihongo Path is an independent learning project. JLPT level labels are used as study guidance; the JLPT does not publish a complete official vocabulary or kanji list for each level.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main page-width"><a class="brand brand-footer" href="#home"><span class="brand-symbol">日</span><span class="brand-name">nihongo<span>path</span></span></a><p>A clearer path to Japanese.</p><div class="footer-links"><a href="#features">Features</a><a href="#levels">Study levels</a><a href="#plans">Plans</a><a href="#home">Back to top ↑</a></div></div>
+    <div class="footer-bottom page-width"><span>© <span id="year"></span> Nihongo Path</span><span>Made for curious minds.</span></div>
+  </footer>
+  <script>
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".main-nav");
+if (toggle && nav) {
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Toggle navigation");
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  }));
+}
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+</script>
+</body>
+</html>
